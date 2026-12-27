@@ -45,6 +45,15 @@ export class User extends ServiceObject {
   private email: string
   private dob: string
   private address: Address
+  private name: string
+
+  public getName(): string {
+    return this.name
+  }
+
+  public setName(name: string): void {
+    this.name = name
+  }
 
   public getPhoneNumber(): string {
     return this.phoneNumber

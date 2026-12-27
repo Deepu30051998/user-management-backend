@@ -10,6 +10,7 @@ export class Utility {
     model.setPassword(userDoc.password)
     model.setEmail(userDoc.email)
     model.setDob(userDoc.dob)
+    model.setName(userDoc.name)
     model.setAddress(Utility.getAddress(userDoc.address))
     Utility.setServiceObjectProperties(model, userDoc)
     return model

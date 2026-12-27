@@ -10,7 +10,6 @@ const jwt = require('jwt-simple')
 @JsonController('/users')
 export class UserController {
   private readonly userService: IUserService
-
   constructor() {
     this.userService = ServiceFactory.getUserService()
   }
@@ -19,6 +18,9 @@ export class UserController {
   public async addUser(@Body() req: UserRequestModel): Promise<User> {
     if (!req.phoneNumber) {
       throw new Error('Invalid phone number')
+    }
+    if (!req.name) {
+      throw new Error('Name is mandatory')
     }
     if (!req.password) {
       throw new Error('Invalid password')
