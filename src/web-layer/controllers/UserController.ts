@@ -10,7 +10,6 @@ const jwt = require('jwt-simple')
 @JsonController('/users')
 export class UserController {
   private readonly userService: IUserService
-
   constructor() {
     this.userService = ServiceFactory.getUserService()
   }
