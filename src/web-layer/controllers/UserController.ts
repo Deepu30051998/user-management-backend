@@ -20,6 +20,9 @@ export class UserController {
     if (!req.phoneNumber) {
       throw new Error('Invalid phone number')
     }
+    if (!req.name) {
+      throw new Error('Name is mandatory')
+    }
     if (!req.password) {
       throw new Error('Invalid password')
     }

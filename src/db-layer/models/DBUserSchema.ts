@@ -1,6 +1,9 @@
 import { Schema } from 'mongoose'
 
 export const DBUserSchema = new Schema({
+  name:{
+    type: String
+  },
   phoneNumber: {
     type: String
   },

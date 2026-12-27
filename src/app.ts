@@ -12,7 +12,6 @@ import { MongoUserDBManager } from './db-layer/implementations/MongoUserDBManage
 import { ServiceFactory } from './service-layer/ServiceFactory'
 import { UserService } from './service-layer/implementations/UserService'
 import { UserController } from './web-layer/controllers/UserController'
-import { mountWebRoutes } from './web-layer/controllers/WebViewController'
 import { CustomErrorHandler } from './web-layer/middlewares/CustomErrorHandler'
 import { AuthorizationChecker } from './web-layer/middlewares/AuthorizationChecker'
 import { Constants } from './common/utils/Constants'
@@ -41,7 +40,6 @@ export class App {
     this.app.use(cors())
     this.app.set('view engine', 'ejs')
     this.app.set('views', path.join(process.cwd(), 'src/views'))
-    mountWebRoutes(this.app)
     const authChecker = new AuthorizationChecker()
     this.routingControllersOptions = {
       cors: true,

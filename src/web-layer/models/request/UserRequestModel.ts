@@ -7,6 +7,7 @@ export class UserRequestModel {
   address:Address
   status:string 
   enable:boolean 
+  name:string
 }
 
 export class Address {
